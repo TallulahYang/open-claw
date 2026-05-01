@@ -1,0 +1,24 @@
+{
+  "name": "@taly/agent-core",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "tallulah",
+  "license": "ISC",
+  "packageManager": "pnpm@10.32.1",
+  "dependencies": {
+    "@langchain/core": "^1.1.42",
+    "@langchain/langgraph": "^0.2.74",
+    "@langchain/ollama": "^1.2.7",
+    "@taly/database": "workspace:*",
+    "@taly/filesystem": "workspace:*"
+  }
+}

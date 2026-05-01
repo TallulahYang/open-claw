@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id          String          @id @default(cuid())
+  title       String?
+  modelConfig Json?           // 模型元数据: { provider, model, tier, baseUrl, ... }
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  messages    Message[]
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  sessionId String
+  role      String   // "user" | "assistant" | "system"
+  content   String
+  thought   String?  @db.Text   // 思考过程 (reasoning_content)
+  toolCalls Json?               // [{ tool, input, output }]
+  embedding Unsupported("vector(1024)")?
+  createdAt DateTime @default(now())
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([createdAt])
+}
